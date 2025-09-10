@@ -1,0 +1,20 @@
+import numpy as np
+import matplotlib.pyplot as plt
+X = np.array([1, 2, 3, 4, 5])
+y = np.array([2, 4, 5, 4, 5])
+mean_x = np.mean(X)
+mean_y = np.mean(y)
+numerator = np.sum((X - mean_x) * (y - mean_y))
+denominator = np.sum((X - mean_x) ** 2)
+slope = numerator / denominator
+intercept = mean_y - slope * mean_x
+print(f"Slope: {slope}")
+print(f"Intercept: {intercept}")
+y_pred = slope * X + intercept
+plt.scatter(X, y, color='blue', label='Actual')
+plt.plot(X, y_pred, color='red', label='Regression Line')
+plt.xlabel('X')
+plt.ylabel('y')
+plt.title('Simple Linear Regression (Manual)')
+plt.legend()
+plt.show()
